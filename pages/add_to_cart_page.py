@@ -9,7 +9,7 @@ class CartPage(BasePage):
     # Locators
     # ----------------------------------------
     cart_tab_btn = (By.XPATH, "//android.widget.Button[@content-desc='Cart']")
-    cart_item_block = (By.ID, "//android.widget.TextView[@text='Checkout']")
+    cart_item_block = (By.XPATH, '//android.widget.TextView[@text="Checkout"]')
     cart_item_title = (By.ID, "com.mumzworld.android:id/cart_item_name")
     checkout_btn = (By.ID, "com.mumzworld.android:id/btnCheckout")
     empty_cart_label = (
@@ -37,9 +37,6 @@ class CartPage(BasePage):
         # If empty message is present → cart empty
         if self.is_element_visible(self.empty_cart_label):
             return False
-
-        # Default fallback
-        return False
 
     def get_first_item_name(self):
         """Return product name of first cart item."""

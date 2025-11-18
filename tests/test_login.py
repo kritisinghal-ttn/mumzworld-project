@@ -6,11 +6,15 @@ Test: Language Page → Continue → Account Login
 import pytest
 import allure
 import time
-
+import os
+from dotenv import load_dotenv
 from utils.capabilities import create_driver
 from pages.language_page import LanguagePage
 from pages.account_page import AccountPage
 from utils.logger import Logger
+
+# Load variables from .env file
+load_dotenv()
 
 logger = Logger.get_logger(__name__)
 
@@ -79,13 +83,13 @@ class TestLoginFlow:
             logger.info("Clicked Sign In button")
 
         # ---------- STEP 6: Enter Email ----------
-        email = "test@gmail.com"
+        email = os.getenv("MUMZ_EMAIL")
         with allure.step(f"Enter email: {email}"):
             account.enter_email(email)
             logger.info(f"Entered Email: {email}")
 
         # ---------- STEP 7: Enter Password ----------
-        password = "test@123"
+        password = os.getenv("MUMZ_PASSWORD")
         with allure.step("Enter password"):
             account.enter_password(password)
             logger.info("Entered password")
